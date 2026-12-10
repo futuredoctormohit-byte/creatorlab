@@ -1,0 +1,855 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#101114">
+
+<title>CreatorLab</title>
+
+<style>
+
+* { box-sizing: border-box; }
+
+body {
+
+  margin: 0;
+
+  background: #101114;
+
+  color: #f5f5f5;
+
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+}
+
+header {
+
+  padding: 25px 20px 15px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+}
+
+.logo {
+
+  font-size: 25px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+}
+
+.logo span { color: #a4e58a; }
+
+.profile {
+
+  background: #24272c;
+
+  padding: 10px 13px;
+
+  border-radius: 50%;
+
+}
+
+main { padding: 15px 20px 100px; }
+
+.greeting {
+
+  color: #a4e58a;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+
+}
+
+h1 {
+
+  font-size: 30px;
+
+  line-height: 1.2;
+
+  margin: 10px 0;
+
+}
+
+.subtitle {
+
+  color: #92959e;
+
+  font-size: 14px;
+
+}
+
+.section-title {
+
+  font-size: 18px;
+
+  margin: 30px 0 15px;
+
+}
+
+.stats {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+  margin-top: 25px;
+
+}
+
+.stat, .tool, .panel {
+
+  background: #1b1d22;
+
+  border: 1px solid #2b2e35;
+
+  border-radius: 16px;
+
+  padding: 17px;
+
+}
+
+.stat-label {
+
+  color: #a1a4ad;
+
+  font-size: 12px;
+
+}
+
+.stat-number {
+
+  font-size: 27px;
+
+  font-weight: 750;
+
+  margin-top: 10px;
+
+}
+
+.tools {
+
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 12px;
+
+}
+
+.tool {
+
+  min-height: 125px;
+
+  text-align: left;
+
+  color: white;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+}
+
+.tool:active { transform: scale(.98); }
+
+.tool-icon {
+
+  font-size: 25px;
+
+  margin-bottom: 15px;
+
+}
+
+.tool small {
+
+  display: block;
+
+  color: #999da6;
+
+  font-size: 11px;
+
+  margin-top: 7px;
+
+}
+
+button {
+
+  font-family: inherit;
+
+}
+
+.primary {
+
+  border: 0;
+
+  border-radius: 12px;
+
+  background: #a4e58a;
+
+  color: #101114;
+
+  padding: 13px 18px;
+
+  font-size: 14px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+
+}
+
+.bottom-nav {
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 0;
+
+  right: 0;
+
+  background: #191b20;
+
+  border-top: 1px solid #30323a;
+
+  display: flex;
+
+  justify-content: space-around;
+
+  padding: 13px 5px calc(13px + env(safe-area-inset-bottom));
+
+}
+
+.bottom-nav button {
+
+  background: none;
+
+  border: 0;
+
+  color: #9699a2;
+
+  font-size: 11px;
+
+  cursor: pointer;
+
+}
+
+.bottom-nav button.active { color: #a4e58a; }
+
+.bottom-nav span {
+
+  display: block;
+
+  font-size: 20px;
+
+  margin-bottom: 4px;
+
+}
+
+.page { display: none; }
+
+.page.active { display: block; }
+
+input, select, textarea {
+
+  width: 100%;
+
+  padding: 13px;
+
+  background: #101114;
+
+  border: 1px solid #393c44;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-size: 14px;
+
+  margin: 7px 0 15px;
+
+}
+
+label {
+
+  color: #b4b6be;
+
+  font-size: 13px;
+
+}
+
+.idea {
+
+  background: #252830;
+
+  border-radius: 12px;
+
+  padding: 15px;
+
+  margin-top: 12px;
+
+}
+
+.idea small {
+
+  color: #a4e58a;
+
+}
+
+.muted { color: #999da6; font-size: 13px; }
+
+@media(min-width:700px) {
+
+  main { max-width: 900px; margin: auto; }
+
+  .tools { grid-template-columns: repeat(4, 1fr); }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">Creator<span>Lab.</span></div>
+
+  <div class="profile">👨🏻‍⚕️</div>
+
+</header>
+
+<main>
+
+<section id="home" class="page active">
+
+  <div class="greeting">YOUR CREATOR WORKSPACE</div>
+
+  <h1>Build something<br>worth watching.</h1>
+
+  <p class="subtitle">Your ideas. Your creativity. Your content empire.</p>
+
+  <div class="stats">
+
+    <div class="stat">
+
+      <div class="stat-label">TOTAL IDEAS</div>
+
+      <div class="stat-number" id="totalIdeas">0</div>
+
+    </div>
+
+    <div class="stat">
+
+      <div class="stat-label">READY TO CREATE</div>
+
+      <div class="stat-number" id="readyIdeas">0</div>
+
+    </div>
+
+  </div>
+
+  <h2 class="section-title">Your creative tools</h2>
+
+  <div class="tools">
+
+    <button class="tool" onclick="showPage('ideas')">
+
+      <div class="tool-icon">💡</div>
+
+      <b>IdeaBank</b>
+
+      <small>Capture your next big idea</small>
+
+    </button>
+
+    <button class="tool" onclick="showPage('research')">
+
+      <div class="tool-icon">🔬</div>
+
+      <b>ResearchLab</b>
+
+      <small>Research and fact-check</small>
+
+    </button>
+
+    <button class="tool" onclick="showPage('scripts')">
+
+      <div class="tool-icon">✍️</div>
+
+      <b>ScriptForge</b>
+
+      <small>Build powerful scripts</small>
+
+    </button>
+
+    <button class="tool" onclick="showPage('shoot')">
+
+      <div class="tool-icon">🎬</div>
+
+      <b>ShootBoard</b>
+
+      <small>Plan your next shoot</small>
+
+    </button>
+
+    <button class="tool" onclick="showPage('calendar')">
+
+      <div class="tool-icon">📅</div>
+
+      <b>PostPilot</b>
+
+      <small>Organise your content</small>
+
+    </button>
+
+    <button class="tool" onclick="showPage('ideas')">
+
+      <div class="tool-icon">📚</div>
+
+      <b>Content Library</b>
+
+      <small>Explore saved ideas</small>
+
+    </button>
+
+  </div>
+
+  <h2 class="section-title">Recent ideas</h2>
+
+  <div id="recentIdeas" class="panel">
+
+    <p class="muted">Your ideas will appear here.</p>
+
+  </div>
+
+</section>
+
+<section id="ideas" class="page">
+
+  <div class="greeting">IDEABANK</div>
+
+  <h1>Never lose<br>a good idea.</h1>
+
+  <p class="subtitle">Capture ideas before inspiration disappears.</p>
+
+  <div class="panel">
+
+    <label>Idea title</label>
+
+    <input id="ideaTitle" placeholder="e.g. Why do we feel sleepy after lunch?">
+
+    <label>Category</label>
+
+    <select id="ideaCategory">
+
+      <option>Medical Education</option>
+
+      <option>Fitness & Health</option>
+
+      <option>Productivity</option>
+
+      <option>Student Lifestyle</option>
+
+      <option>Personal Growth</option>
+
+    </select>
+
+    <label>Hook or rough thoughts</label>
+
+    <textarea id="ideaNotes" rows="4" placeholder="Write your initial thoughts..."></textarea>
+
+    <button class="primary" onclick="addIdea()">+ Save idea</button>
+
+  </div>
+
+  <h2 class="section-title">Your saved ideas</h2>
+
+  <div id="ideaList"></div>
+
+</section>
+
+<section id="research" class="page">
+
+  <div class="greeting">RESEARCHLAB</div>
+
+  <h1>Research before<br>you publish.</h1>
+
+  <p class="subtitle">Your medical research workspace.</p>
+
+  <div class="panel">
+
+    <p>🔬 Start with a topic, then find supporting evidence.</p>
+
+    <input id="researchTopic" placeholder="Enter a medical topic">
+
+    <button class="primary" onclick="researchSearch()">Search PubMed ↗</button>
+
+    <p class="muted">Research findings should be reviewed before use in medical content.</p>
+
+  </div>
+
+</section>
+
+<section id="scripts" class="page">
+
+  <div class="greeting">SCRIPTFORGE</div>
+
+  <h1>Turn ideas into<br>stories.</h1>
+
+  <p class="subtitle">Create your next Hinglish Reel.</p>
+
+  <div class="panel">
+
+    <label>Topic</label>
+
+    <input id="scriptTopic" placeholder="Enter your Reel topic">
+
+    <label>Duration</label>
+
+    <select id="scriptDuration">
+
+      <option>30 seconds</option>
+
+      <option>45 seconds</option>
+
+      <option>60 seconds</option>
+
+    </select>
+
+    <button class="primary" onclick="makeScriptPrompt()">Generate AI prompt</button>
+
+    <p class="muted">We'll connect your free AI workflow here.</p>
+
+  </div>
+
+</section>
+
+<section id="shoot" class="page">
+
+  <div class="greeting">SHOOTBOARD</div>
+
+  <h1>Lights. Camera.<br>Creation.</h1>
+
+  <div class="panel">
+
+    <p>🎬 Your shooting checklist</p>
+
+    <div id="shootChecklist"></div>
+
+  </div>
+
+</section>
+
+<section id="calendar" class="page">
+
+  <div class="greeting">POSTPILOT</div>
+
+  <h1>Stay consistent.</h1>
+
+  <p class="subtitle">Your publishing starts with planning.</p>
+
+  <div class="panel">
+
+    <p>Plan your content, track progress and build consistency.</p>
+
+    <p class="muted">Calendar automation is coming in our next development stage.</p>
+
+  </div>
+
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+
+  <button class="active" onclick="showPage('home',this)">
+
+    <span>⌂</span>Home
+
+  </button>
+
+  <button onclick="showPage('ideas',this)">
+
+    <span>💡</span>Ideas
+
+  </button>
+
+  <button onclick="showPage('scripts',this)">
+
+    <span>✍️</span>Scripts
+
+  </button>
+
+  <button onclick="showPage('shoot',this)">
+
+    <span>🎬</span>Shoot
+
+  </button>
+
+  <button onclick="showPage('calendar',this)">
+
+    <span>▦</span>Planner
+
+  </button>
+
+</nav>
+
+<script>
+
+let ideas = JSON.parse(localStorage.getItem('creatorlab_ideas') || '[]');
+
+function saveData() {
+
+  localStorage.setItem('creatorlab_ideas', JSON.stringify(ideas));
+
+  renderIdeas();
+
+}
+
+function showPage(id, button) {
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+
+  if (button) button.classList.add('active');
+
+  else {
+
+    const nav = document.querySelectorAll('.bottom-nav button');
+
+    const index = ['home','ideas','scripts','shoot','calendar'].indexOf(id);
+
+    if (index >= 0) nav[index].classList.add('active');
+
+  }
+
+  window.scrollTo(0,0);
+
+}
+
+function addIdea() {
+
+  const title = document.getElementById('ideaTitle').value.trim();
+
+  const category = document.getElementById('ideaCategory').value;
+
+  const notes = document.getElementById('ideaNotes').value.trim();
+
+  if (!title) {
+
+    alert('Please enter an idea title.');
+
+    return;
+
+  }
+
+  ideas.unshift({
+
+    id: Date.now(),
+
+    title,
+
+    category,
+
+    notes,
+
+    status: 'New'
+
+  });
+
+  saveData();
+
+  document.getElementById('ideaTitle').value = '';
+
+  document.getElementById('ideaNotes').value = '';
+
+  alert('Idea saved successfully!');
+
+}
+
+function renderIdeas() {
+
+  document.getElementById('totalIdeas').textContent = ideas.length;
+
+  document.getElementById('readyIdeas').textContent =
+
+    ideas.filter(i => i.status === 'Ready').length;
+
+  const html = ideas.map(i => `
+
+    <div class="idea">
+
+      <small>${escapeHTML(i.category)} · ${escapeHTML(i.status)}</small>
+
+      <h3>${escapeHTML(i.title)}</h3>
+
+      <p class="muted">${escapeHTML(i.notes)}</p>
+
+      <button onclick="markReady(${i.id})">Mark ready</button>
+
+      <button onclick="deleteIdea(${i.id})">Delete</button>
+
+    </div>
+
+  `).join('');
+
+  document.getElementById('ideaList').innerHTML =
+
+    html || '<p class="muted">No ideas saved yet.</p>';
+
+  document.getElementById('recentIdeas').innerHTML =
+
+    ideas.length ? htmlForRecent() : '<p class="muted">Your ideas will appear here.</p>';
+
+}
+
+function htmlForRecent() {
+
+  return ideas.slice(0,3).map(i =>
+
+    `<div class="idea"><small>${escapeHTML(i.category)}</small><h3>${escapeHTML(i.title)}</h3></div>`
+
+  ).join('');
+
+}
+
+function escapeHTML(value) {
+
+  return String(value).replace(/[&<>"']/g, c => ({
+
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+
+  })[c]);
+
+}
+
+function markReady(id) {
+
+  ideas = ideas.map(i => i.id === id ? {...i,status:'Ready'} : i);
+
+  saveData();
+
+}
+
+function deleteIdea(id) {
+
+  if (!confirm('Delete this idea?')) return;
+
+  ideas = ideas.filter(i => i.id !== id);
+
+  saveData();
+
+}
+
+function researchSearch() {
+
+  const topic = document.getElementById('researchTopic').value.trim();
+
+  if (!topic) return alert('Enter a research topic.');
+
+  window.open('https://pubmed.ncbi.nlm.nih.gov/?term=' + encodeURIComponent(topic), '_blank');
+
+}
+
+function makeScriptPrompt() {
+
+  const topic = document.getElementById('scriptTopic').value.trim();
+
+  const duration = document.getElementById('scriptDuration').value;
+
+  if (!topic) return alert('Enter your topic.');
+
+  const prompt = `Act as my Hinglish Instagram Reel scriptwriter.
+
+Topic: ${topic}
+
+Duration: ${duration}
+
+Create an engaging, original educational Reel.
+
+Include:
+
+1. Five powerful hooks.
+
+2. Natural conversational Hinglish script.
+
+3. Timestamps.
+
+4. Visual suggestions and B-roll.
+
+5. On-screen text.
+
+6. A suitable CTA.
+
+For medical topics, distinguish verified evidence from uncertainty and never invent citations.`;
+
+  navigator.clipboard.writeText(prompt)
+
+    .then(() => alert('AI prompt copied! Paste it into ChatGPT or Gemini.'))
+
+    .catch(() => promptFallback(prompt));
+
+}
+
+function promptFallback(prompt) {
+
+  alert('Copy this prompt manually:\n\n' + prompt);
+
+}
+
+const shootItems = [
+
+  'Script finalised',
+
+  'Camera and lighting ready',
+
+  'Audio checked',
+
+  'B-roll recorded',
+
+  'Main footage recorded',
+
+  'Backup footage saved'
+
+];
+
+document.getElementById('shootChecklist').innerHTML =
+
+  shootItems.map((item,i) =>
+
+    `<p><label><input type="checkbox" style="width:auto;margin-right:10px">${item}</label></p>`
+
+  ).join('');
+
+renderIdeas();
+
+</script>
+
+</body>
+
+</html>
